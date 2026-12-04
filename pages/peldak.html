@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="hu">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Az eldöntés JavaScript- és C#-megoldása kidolgozott példákkal és tesztesetekkel.">
+  <title>Kód és példák – Eldöntés</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <script src="../JS/app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Eldöntés – kezdőlap">PT<span>•</span>ELDÖNTÉS</a>
+    <button class="menu-button" id="menuButton" type="button" aria-expanded="false"
+      aria-controls="mainNav">Menü</button>
+    <nav class="main-nav" id="mainNav" aria-label="Fő navigáció">
+      <a href="../index.html">Kezdőlap</a>
+      <a href="algoritmus.html">Algoritmus</a>
+      <a href="peldak.html" aria-current="page">Kód és példák</a>
+      <a href="gyakorlas.html">Gyakorlás</a>
+      <a href="forrasok.html">Források</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Sötét mód bekapcsolása" title="Sötét mód">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+        </path>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <p class="eyebrow">02 · Megvalósítás</p>
+      <h1>Kód és kidolgozott példák</h1>
+      <p class="lead">A két kódpélda ugyanazt az eldöntési algoritmust mutatja be. A böngészőben futtatható interaktív
+        változat JavaScriptben készült.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="kicker">Két nyelven</p>
+        <h2>Ugyanaz a logika, két szintaxis</h2>
+      </div>
+      <div class="code-panel">
+        <div class="code-toolbar">
+          <div class="language-tabs" role="tablist" aria-label="Kódpélda kiválasztása">
+            <button class="language-tab active" id="tab-javascript" type="button" role="tab" aria-selected="true"
+              aria-controls="code-javascript" data-language="javascript">JavaScript</button>
+            <button class="language-tab" id="tab-csharp" type="button" role="tab" aria-selected="false"
+              aria-controls="code-csharp" data-language="csharp">C#</button>
+          </div>
+          <button class="copy-button" id="copyCode" type="button">Kód másolása</button>
+        </div>
+        <div class="code-content">
+          <pre id="code-javascript" class="code-block active" role="tabpanel" aria-labelledby="tab-javascript"><code><span class="code-keyword">function</span> <span class="code-function">eldontes</span>(tomb, keresett) {
+  <span class="code-keyword">let</span> talalat = <span class="code-boolean">false</span>;
+  <span class="code-keyword">let</span> i = <span class="code-number">0</span>;
+
+  <span class="code-keyword">while</span> (i <span class="code-operator">&lt;</span> tomb.length <span class="code-operator">&amp;&amp;</span> <span class="code-operator">!</span>talalat) {
+    <span class="code-keyword">if</span> (tomb[i] <span class="code-operator">===</span> keresett) {
+      talalat = <span class="code-boolean">true</span>;
+    }
+    i <span class="code-operator">=</span> i <span class="code-operator">+</span> <span class="code-number">1</span>;
+  }
+
+  <span class="code-keyword">return</span> talalat;
+}</code></pre>
+          <pre id="code-csharp" class="code-block" role="tabpanel" aria-labelledby="tab-csharp" hidden><code><span class="code-keyword">using</span> System;
+
+<span class="code-keyword">internal static class</span> Program
+{
+    <span class="code-keyword">private static bool</span> <span class="code-function">Eldontes</span>(<span class="code-type">int</span>[] tomb, <span class="code-type">int</span> keresett)
+    {
+        <span class="code-type">bool</span> talalat = <span class="code-boolean">false</span>;
+        <span class="code-type">int</span> i = 0;
+
+        <span class="code-keyword">while</span> (i <span class="code-operator">&lt;</span> tomb.Length <span class="code-operator">&amp;&amp;</span> <span class="code-operator">!</span>talalat)
+        {
+            <span class="code-keyword">if</span> (tomb[i] <span class="code-operator">==</span> keresett)
+            {
+                talalat = <span class="code-boolean">true</span>;
+            }
+            i <span class="code-operator">=</span> i <span class="code-operator">+</span> <span class="code-number">1</span>;
+        }
+
+        <span class="code-keyword">return</span> talalat;
+    }
+
+    <span class="code-keyword">private static void</span> <span class="code-function">Main</span>()
+    {
+        <span class="code-type">int</span>[] szamok = { <span class="code-number">4</span>, <span class="code-number">11</span>, <span class="code-number">7</span>, <span class="code-number">11</span>, <span class="code-number">2</span> };
+        Console.WriteLine(<span class="code-function">Eldontes</span>(szamok, <span class="code-number">11</span>));
+    }
+}</code></pre>
+        </div>
+      </div>
+      <p class="helper-text">Mindkét megoldás a találat után leáll; beépített keresőfüggvény nem helyettesíti az
+        algoritmust.</p>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="section-heading">
+        <p class="kicker">Kidolgozás</p>
+        <h2>Két példa a feldolgozásra</h2>
+      </div>
+      <div class="example-grid">
+        <article class="example-card">
+          <p class="example-number">01</p>
+          <h3>A keresett érték szerepel a listában</h3>
+          <div class="example-data">
+            <span>Bemenet</span><code>[4, 11, 7, 11, 2]</code>
+            <span>Keresett</span><code>11</code>
+          </div>
+          <ol>
+            <li><code>i = 0</code>: 4 nem egyenlő 11-gyel.</li>
+            <li><code>i = 1</code>: 11 egyenlő 11-gyel, ezért <code>talalat = true</code>.</li>
+            <li>A ciklus leáll, nem vizsgálja tovább a tömböt.</li>
+          </ol>
+          <p class="result"><strong>Eredmény:</strong> true</p>
+        </article>
+        <article class="example-card">
+          <p class="example-number">02</p>
+          <h3>A keresett érték nincs a listában</h3>
+          <div class="example-data">
+            <span>Bemenet</span><code>[3, 8, 15]</code>
+            <span>Keresett</span><code>10</code>
+          </div>
+          <ol>
+            <li>Az algoritmus összehasonlítja a 3, 8 és 15 értéket a 10-zel.</li>
+            <li>Nem talál egyezést; az index a sorozat végéig jut.</li>
+            <li>A <code>talalat</code> kezdőértéke hamis marad.</li>
+          </ol>
+          <p class="result"><strong>Eredmény:</strong> false</p>
+        </article>
+      </div>
+      <div class="section-heading subheading">
+        <p class="kicker">Valós alkalmazások</p>
+        <h2>Hol használjuk?</h2>
+      </div>
+      <div class="application-grid">
+        <article>
+          <span class="application-icon">01</span>
+          <div>
+            <h3>Jogosultság ellenőrzése</h3>
+            <p>Szerepel-e az „admin” szerepkör a felhasználó jogosultságai között?</p>
+          </div>
+        </article>
+        <article>
+          <span class="application-icon">02</span>
+          <div>
+            <h3>Készlethiány keresése</h3>
+            <p>Van-e olyan termék a készletben, amelynek mennyisége a minimum alá csökkent?</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="kicker">Gyakori hibák</p>
+        <h2>Mit ellenőrizz a kódban?</h2>
+      </div>
+      <div class="mistakes-grid">
+        <article>
+          <h3>A találat nincs hamisra állítva</h3>
+          <p>Régi érték maradhat benne, ezért a következő futás eredménye hibás lehet.</p>
+          <p><strong>Javítás:</strong> induláskor mindig legyen <code>talalat = false</code>.</p>
+        </article>
+        <article>
+          <h3>Hibás határfeltétel</h3>
+          <p>Az <code>i &lt;= tomb.length</code> kifejezés a tömbön kívüli elemet is elérheti.</p>
+          <p><strong>Javítás:</strong> a ciklusban <code>i &lt; tomb.length</code> szerepeljen.</p>
+        </article>
+        <article>
+          <h3>Az index nem növekszik</h3>
+          <p>A ciklus ugyanazt az elemet vizsgálja újra és újra, így végtelenné válhat.</p>
+          <p><strong>Javítás:</strong> minden vizsgálat után növeld az indexet.</p>
+        </article>
+        <article>
+          <h3>Csak az első elemet vizsgáljuk</h3>
+          <p>Ha az első elem nem találat, a későbbi egyezést nem vesszük észre.</p>
+          <p><strong>Javítás:</strong> ismételd a vizsgálatot a sorozat végéig vagy az első találatig.</p>
+        </article>
+        <article>
+          <h3>A találat után is folytatódik a ciklus</h3>
+          <p>Ez felesleges munkát okoz, és hibás leállási feltételt jelezhet.</p>
+          <p><strong>Javítás:</strong> a ciklus folytatásának feltétele tartalmazza, hogy még nincs találat.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="section-heading">
+        <p class="kicker">Tesztelés</p>
+        <h2>Elvárt eredmények</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Az eldöntés tesztesetei</caption>
+          <thead>
+            <tr>
+              <th scope="col">Bemeneti sorozat</th>
+              <th scope="col">Keresett érték</th>
+              <th scope="col">Elvárt eredmény</th>
+              <th scope="col">Mit ellenőriz?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>[4, 11, 7, 11, 2]</code></td>
+              <td>11</td>
+              <td>true</td>
+              <td>Találat a sorozat közepén.</td>
+            </tr>
+            <tr>
+              <td><code>[3, 8, 15]</code></td>
+              <td>10</td>
+              <td>false</td>
+              <td>Nincs egyező elem.</td>
+            </tr>
+            <tr>
+              <td><code>[5]</code></td>
+              <td>5</td>
+              <td>true</td>
+              <td>Egyelemű sorozatban van találat.</td>
+            </tr>
+            <tr>
+              <td><code>[]</code></td>
+              <td>5</td>
+              <td>false</td>
+              <td>Üres sorozat.</td>
+            </tr>
+            <tr>
+              <td><code>[0, -2, 9]</code></td>
+              <td>-2</td>
+              <td>true</td>
+              <td>Negatív értékkel való egyezés.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="button button-primary section-action" href="gyakorlas.html">Futtasd le saját adatokkal →</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Programozási tételek · Eldöntés</p><a href="../index.html">Kezdőlap</a>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="hu">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Interaktív, magyar nyelvű tananyag az eldöntés programozási tételről.">
+  <title>Eldöntés – programozási tétel</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310162b'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%236ee7f7' stroke-width='8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="CSS/styles.css">
+  <script src="JS/app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Eldöntés – kezdőlap">PT<span>•</span>ELDÖNTÉS</a>
+    <button class="menu-button" id="menuButton" type="button" aria-expanded="false"
+      aria-controls="mainNav">Menü</button>
+    <nav class="main-nav" id="mainNav" aria-label="Fő navigáció">
+      <a href="index.html" aria-current="page">Kezdőlap</a>
+      <a href="pages/algoritmus.html">Algoritmus</a>
+      <a href="pages/peldak.html">Kód és példák</a>
+      <a href="pages/gyakorlas.html">Gyakorlás</a>
+      <a href="pages/forrasok.html">Források</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Sötét mód bekapcsolása" title="Sötét mód">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+        </path>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Programozási tétel · JavaScript</p>
+        <h1>Eldöntés</h1>
+        <p class="lead">Van-e a vizsgált adatsorban legalább egy olyan elem, amely megfelel a megadott feltételnek?</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="pages/gyakorlas.html">Próbáld ki az algoritmust</a>
+          <a class="button button-secondary" href="pages/algoritmus.html">Ismerd meg a működését</a>
+        </div>
+      </div>
+      <div class="decision-card" aria-label="Az eldöntés JavaScript-algoritmusa">
+        <div class="mini-header"><span>eldontes.js</span><span class="status-dot">logikai eredmény</span></div>
+        <pre><code><span class="code-keyword">function</span> <span class="code-function">eldontes</span>(tomb, keresett) {
+  <span class="code-keyword">let</span> talalat = <span class="code-boolean">false</span>;
+  <span class="code-keyword">let</span> i = <span class="code-number">0</span>;
+  <span class="code-keyword">while</span> (i <span class="code-operator">&lt;</span> tomb.length <span class="code-operator">&amp;&amp;</span> <span class="code-operator">!</span>talalat) {
+    <span class="code-keyword">if</span> (tomb[i] <span class="code-operator">===</span> keresett) talalat = <span class="code-boolean">true</span>;
+    i <span class="code-operator">+=</span> <span class="code-number">1</span>;
+  }
+  <span class="code-keyword">return</span> talalat;
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="definition-title">
+      <div class="section-heading">
+        <p class="kicker">Röviden</p>
+        <h2 id="definition-title">Egy kérdés, egy logikai válasz</h2>
+        <p class="section-intro">Az eldöntés a sorozat elemeit addig vizsgálja, amíg talál egy megfelelőt, vagy el nem
+          fogy a sorozat.</p>
+      </div>
+      <div class="definition-grid">
+        <article class="info-card">
+          <h3>Cél</h3>
+          <p>Annak megállapítása, hogy létezik-e megfelelő elem.</p>
+        </article>
+        <article class="info-card">
+          <h3>Bemenet</h3>
+          <p>Egy véges adatsor és az ellenőrizendő feltétel.</p>
+        </article>
+        <article class="info-card">
+          <h3>Kimenet</h3>
+          <p><code>true</code>, ha van találat; egyébként <code>false</code>.</p>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>Példa:</strong> szerepel-e a „Budapest” városnév egy városokat tartalmazó listában?
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="section-heading">
+        <p class="kicker">Tanulási útvonal</p>
+        <h2>Haladj lépésről lépésre</h2>
+      </div>
+      <div class="path-grid">
+        <a class="path-card" href="pages/algoritmus.html"><span class="path-number">01</span>
+          <h3>Értsd meg</h3>
+          <p>Definíció, bemenet, kimenet, pszeudokód és folyamatábra.</p><span class="text-link">Algoritmus megnyitása
+            →</span>
+        </a>
+        <a class="path-card" href="pages/peldak.html"><span class="path-number">02</span>
+          <h3>Nézd meg kódban</h3>
+          <p>JavaScript és C# megoldás, kidolgozott példák és tesztesetek.</p><span class="text-link">Kód és példák
+            →</span>
+        </a>
+        <a class="path-card" href="pages/gyakorlas.html"><span class="path-number">03</span>
+          <h3>Gyakorolj</h3>
+          <p>Futtasd saját adatokkal, készíts tesztadatokat és töltsd ki a kvízt.</p><span class="text-link">Interaktív
+            feladatok →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="kicker">Hatékonyság</p>
+        <h2>Megáll, amint megtalálta a választ</h2>
+      </div>
+      <div class="complexity-strip" aria-label="Az algoritmus idő- és tárigénye">
+        <div><span>Időigény</span><strong>O(n)</strong></div>
+        <div><span>Tárigény</span><strong>O(1)</strong></div>
+        <div><span>Legjobb eset</span><strong>1 vizsgálat (n &gt; 0)</strong></div>
+        <div><span>Legrosszabb eset</span><strong>n vizsgált elem</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Programozási tételek · Eldöntés</p>
+    <a href="#main">Vissza az elejére</a>
+  </footer>
+</body>
+
+</html>

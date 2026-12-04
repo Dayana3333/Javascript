@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="hu">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Interaktív eldöntés-próba, véletlen tesztadat-generátor és önellenőrző kvíz.">
+  <title>Gyakorlás – Eldöntés</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <script src="../JS/app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Eldöntés – kezdőlap">PT<span>•</span>ELDÖNTÉS</a>
+    <button class="menu-button" id="menuButton" type="button" aria-expanded="false"
+      aria-controls="mainNav">Menü</button>
+    <nav class="main-nav" id="mainNav" aria-label="Fő navigáció">
+      <a href="../index.html">Kezdőlap</a>
+      <a href="algoritmus.html">Algoritmus</a>
+      <a href="peldak.html">Kód és példák</a>
+      <a href="gyakorlas.html" aria-current="page">Gyakorlás</a>
+      <a href="forrasok.html">Források</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Sötét mód bekapcsolása" title="Sötét mód">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+        </path>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <p class="eyebrow">03 · Interaktív gyakorlás</p>
+      <h1>Most te következel</h1>
+      <p class="lead">Futtasd az algoritmust saját adatokkal, próbáld ki véletlen bemeneten, majd ellenőrizd a tudásod.
+      </p>
+    </section>
+
+    <section class="section" id="futtatas">
+      <div class="section-heading">
+        <p class="kicker">JavaScript-futtatás</p>
+        <h2>Van ilyen elem?</h2>
+        <p class="section-intro">Adj meg vesszővel elválasztott egész számokat és egy keresett értéket.</p>
+      </div>
+      <div class="demo-layout">
+        <form class="demo-form" id="decisionForm" novalidate>
+          <div class="field">
+            <label for="numberList">Számsorozat</label>
+            <input id="numberList" name="numberList" type="text" value="4, 11, 7, 11, 2" autocomplete="off"
+              inputmode="text" aria-describedby="numberHint numberError">
+            <small id="numberHint">Példa: 4, 11, 7, 11, 2. Üres sorozat is megadható.</small>
+            <p class="form-error" id="numberError" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="searchNumber">Keresett egész szám</label>
+            <input id="searchNumber" name="searchNumber" type="text" value="11" autocomplete="off" inputmode="numeric"
+              aria-describedby="searchError">
+            <p class="form-error" id="searchError" role="alert"></p>
+          </div>
+          <button class="button button-primary full" type="submit">Eldöntés futtatása</button>
+        </form>
+        <output class="demo-output" id="demoOutput" aria-live="polite" aria-atomic="true">
+          <span>Várakozás</span><strong>—</strong><small>Add meg az adatokat, majd indítsd az ellenőrzést.</small>
+        </output>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="generator">
+      <div class="section-heading">
+        <p class="kicker">Emelt funkció · tesztadat-generátor</p>
+        <h2>Próbálj ki véletlen adatokat</h2>
+        <p class="section-intro">Állítsd be a sorozat hosszát és a lehetséges értékek határait. A generátor ezután
+          lefuttatja az eldöntést.</p>
+      </div>
+      <div class="generator-layout">
+        <form class="demo-form generator-form" id="generatorForm" novalidate>
+          <div class="field">
+            <label for="itemCount">Elemszám (1–50)</label>
+            <input id="itemCount" name="itemCount" type="number" min="1" max="50" step="1" value="8" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="rangeMin">Legkisebb érték</label>
+              <input id="rangeMin" name="rangeMin" type="number" min="-100000" max="100000" step="1" value="0" required>
+            </div>
+            <div class="field">
+              <label for="rangeMax">Legnagyobb érték</label>
+              <input id="rangeMax" name="rangeMax" type="number" min="-100000" max="100000" step="1" value="20"
+                required>
+            </div>
+          </div>
+          <p class="form-error" id="generatorError" role="alert"></p>
+          <button class="button button-primary full" type="submit">Adatok generálása és futtatás</button>
+        </form>
+        <output class="generator-output" id="generatorOutput" aria-live="polite" aria-atomic="true">
+          <p class="output-label">Generált bemenet</p>
+          <p id="generatedList" class="generated-list">A generálás után itt jelenik meg a sorozat.</p>
+          <p><strong>Keresett érték:</strong> <code id="generatedSearch">—</code></p>
+          <p id="generatedResult" class="generator-result">Az algoritmus eredménye itt jelenik meg.</p>
+        </output>
+      </div>
+    </section>
+
+    <section class="section" id="kviz">
+      <div class="section-heading">
+        <p class="kicker">Emelt funkció · önellenőrző kvíz</p>
+        <h2>Öt kérdés az eldöntésről</h2>
+        <p class="section-intro">Válaszd ki a szerinted helyes választ. Kiértékeléskor megkapod a pontszámot és minden
+          kérdés magyarázatát.</p>
+      </div>
+      <form class="quiz-form" id="quizForm">
+        <fieldset class="quiz-question" data-answer="b"
+          data-explanation="A talalat hamis kezdőértéke biztosítja, hogy találat hiányában az eredmény hamis maradjon.">
+          <legend>1. Mi a talalat változó kezdőértéke?</legend>
+          <label><input type="radio" name="q1" value="a"> igaz</label>
+          <label><input type="radio" name="q1" value="b"> hamis</label>
+          <label><input type="radio" name="q1" value="c"> a sorozat első eleme</label>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="c"
+          data-explanation="Üres sorozatban nincs olyan elem, amely megfelelhetne a feltételnek, ezért az eredmény hamis.">
+          <legend>2. Mi az eredmény üres sorozat esetén?</legend>
+          <label><input type="radio" name="q2" value="a"> igaz</label>
+          <label><input type="radio" name="q2" value="b"> hiba minden esetben</label>
+          <label><input type="radio" name="q2" value="c"> hamis</label>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a"
+          data-explanation="Ha az első vizsgált elem már megfelel, egyetlen összehasonlítás után leállunk.">
+          <legend>3. Mikor a legjobb az algoritmus futási ideje?</legend>
+          <label><input type="radio" name="q3" value="a"> Ha az első elem találat</label>
+          <label><input type="radio" name="q3" value="b"> Ha minden elem különböző</label>
+          <label><input type="radio" name="q3" value="c"> Ha a sorozat üres helyeket tartalmaz</label>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="b"
+          data-explanation="Találat után a ciklus feltétele hamis lesz, ezért a további elemek vizsgálata szükségtelen.">
+          <legend>4. Miért áll le a ciklus találat után?</legend>
+          <label><input type="radio" name="q4" value="a"> Mert elfogyott a memória</label>
+          <label><input type="radio" name="q4" value="b"> Mert már eldőlt, hogy létezik megfelelő elem</label>
+          <label><input type="radio" name="q4" value="c"> Mert az index visszaáll nullára</label>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="c"
+          data-explanation="Legrosszabb esetben minden elemet meg kell vizsgálni, ezért az időigény lineáris, O(n).">
+          <legend>5. Mi az algoritmus legrosszabb esetének időigénye n elemre?</legend>
+          <label><input type="radio" name="q5" value="a"> O(1)</label>
+          <label><input type="radio" name="q5" value="b"> O(n²)</label>
+          <label><input type="radio" name="q5" value="c"> O(n)</label>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+        <div class="quiz-actions">
+          <button class="button button-primary" type="submit">Kvíz kiértékelése</button>
+          <button class="button button-secondary" id="quizReset" type="reset">Újrakezdés</button>
+          <output class="quiz-score" id="quizScore" aria-live="polite"></output>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Programozási tételek · Eldöntés</p><a href="../index.html">Kezdőlap</a>
+  </footer>
+</body>
+
+</html>

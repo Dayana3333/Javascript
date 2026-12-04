@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="hu">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Az eldöntés programozási tétel definíciója, pszeudokódja és folyamatábrája.">
+  <title>Az algoritmus – Eldöntés</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <script src="../JS/app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Eldöntés – kezdőlap">PT<span>•</span>ELDÖNTÉS</a>
+    <button class="menu-button" id="menuButton" type="button" aria-expanded="false"
+      aria-controls="mainNav">Menü</button>
+    <nav class="main-nav" id="mainNav" aria-label="Fő navigáció">
+      <a href="../index.html">Kezdőlap</a>
+      <a href="algoritmus.html" aria-current="page">Algoritmus</a>
+      <a href="peldak.html">Kód és példák</a>
+      <a href="gyakorlas.html">Gyakorlás</a>
+      <a href="forrasok.html">Források</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Sötét mód bekapcsolása" title="Sötét mód">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+        </path>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <p class="eyebrow">01 · Az alapötlet</p>
+      <h1>Hogyan működik az eldöntés?</h1>
+      <p class="lead">Egy véges adatsor elemeiről eldöntjük, hogy van-e köztük olyan, amely teljesíti a feltételt.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="kicker">A tétel leírása</p>
+        <h2>Bemenetből logikai kimenet</h2>
+      </div>
+      <div class="definition-grid definition-grid-four">
+        <article class="info-card">
+          <h3>Definíció</h3>
+          <p>Az eldöntés egy véges sorozat elemeit vizsgálja, és megállapítja, hogy létezik-e a megadott tulajdonságú
+            elem.</p>
+        </article>
+        <article class="info-card">
+          <h3>Cél</h3>
+          <p>Egyetlen logikai érték visszaadása arról, hogy a feltétel teljesül-e legalább egy elemre.</p>
+        </article>
+        <article class="info-card">
+          <h3>Bemenet</h3>
+          <p><code>T</code>: a vizsgált elemek sorozata. <code>K</code>: a keresett érték; a példában az elemekkel
+            azonos típusú egész szám.</p>
+        </article>
+        <article class="info-card">
+          <h3>Kimenet</h3>
+          <p><code>igaz</code>, ha valamelyik elem megegyezik <code>K</code>-val; különben <code>hamis</code>. Üres
+            sorozatnál az eredmény hamis.</p>
+        </article>
+      </div>
+      <div class="complexity-strip" aria-label="Az algoritmus idő- és tárigénye">
+        <div><span>Időigény</span><strong>O(n)</strong></div>
+        <div><span>Tárigény</span><strong>O(1)</strong></div>
+        <div><span>Legjobb eset</span><strong>1 vizsgálat (n &gt; 0)</strong></div>
+        <div><span>Legrosszabb eset</span><strong>n vizsgálat</strong></div>
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="section-heading">
+        <p class="kicker">Pszeudokód</p>
+        <h2>Az algoritmus lépései</h2>
+      </div>
+      <div class="algorithm-layout">
+        <div>
+          <pre class="pseudocode"><code><span class="code-keyword">ELDÖNTÉS</span>(T, K)
+  talalat ← <span class="code-boolean">hamis</span>
+  i ← <span class="code-number">0</span>
+
+  <span class="code-keyword">AMÍG</span> i <span class="code-operator">&lt;</span> T.HOSSZ ÉS talalat <span class="code-operator">=</span> <span class="code-boolean">hamis</span>
+    <span class="code-keyword">HA</span> T[i] <span class="code-operator">=</span> K <span class="code-keyword">AKKOR</span>
+      talalat ← <span class="code-boolean">igaz</span>
+    i ← i <span class="code-operator">+</span> <span class="code-number">1</span>
+
+  <span class="code-keyword">VISSZA</span> talalat</code></pre>
+          <div class="variable-list">
+            <p><strong>T</strong> — a vizsgálandó elemek sorozata.</p>
+            <p><strong>K</strong> — a keresett érték, illetve a feltétel paramétere.</p>
+            <p><strong>i</strong> — a nullától induló aktuális index.</p>
+            <p><strong>talalat</strong> — hamisról indul, és találat esetén igazra vált.</p>
+          </div>
+          <div class="condition-notes">
+            <h3>Mit jelentenek a feltételek?</h3>
+            <ul>
+              <li><code>i &lt; T.HOSSZ</code> biztosítja, hogy csak létező tömbelemhez férjünk hozzá.</li>
+              <li><code>talalat = hamis</code> miatt csak addig folytatódik a ciklus, amíg nincs eredmény.</li>
+              <li><code>T[i] = K</code> összehasonlítja az aktuális elemet a keresett értékkel; egyezéskor a találat
+                igaz lesz.</li>
+            </ul>
+          </div>
+          <p class="callout"><strong>Miért áll meg korábban?</strong> Ha a találat igaz lett, a ciklus feltétele hamis,
+            így a hátralévő elemek vizsgálata elmarad.</p>
+        </div>
+
+        <figure class="flowchart-card">
+          <figcaption>Folyamatábra</figcaption>
+          <div class="flowchart-scroll" role="region"
+            aria-label="Az eldöntés folyamatábrája; kis képernyőn oldalirányban görgethető" tabindex="0">
+            <svg role="img" aria-labelledby="flowTitle flowDesc" viewBox="0 0 560 540">
+              <title id="flowTitle">Az eldöntés folyamatábrája</title>
+              <desc id="flowDesc">Kezdés után az algoritmus nullázza az indexet és hamisra állítja a találatot. Amíg van
+                még elem és nincs találat, összehasonlítja az aktuális elemet a keresett értékkel. Ezután növeli az
+                indexet és visszatér a ciklusfeltételhez. A ciklus végén visszaadja a találat változót.</desc>
+              <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                  <path d="M0 0v6l9-3z" fill="currentColor"></path>
+                </marker>
+              </defs>
+              <g class="flow-lines">
+                <path d="M220 54v22M220 140v18M220 244v28"></path>
+                <path d="M290 201h80"></path>
+                <path d="M220 362v58"></path>
+                <path d="M290 317h50"></path>
+                <path d="M490 317v126h-130"></path>
+                <path d="M220 478v26H72V201h78"></path>
+              </g>
+              <rect class="flow-terminal" x="150" y="12" width="140" height="42" rx="21"></rect>
+              <text x="220" y="39" text-anchor="middle">KEZDÉS</text>
+              <rect class="flow-process" x="120" y="76" width="200" height="64" rx="10"></rect>
+              <text x="220" y="102" text-anchor="middle">
+                <tspan x="220">talalat ← hamis</tspan>
+                <tspan x="220" dy="19">i ← 0</tspan>
+              </text>
+              <polygon class="flow-decision" points="220,158 290,201 220,244 150,201"></polygon>
+              <text x="220" y="197" text-anchor="middle">
+                <tspan x="220">i &lt; T.hossz és</tspan>
+                <tspan x="220" dy="17">talalat = hamis?</tspan>
+              </text>
+              <text class="flow-label" x="300" y="193">NEM</text>
+              <text class="flow-label" x="224" y="263">IGEN</text>
+              <rect class="flow-terminal" x="370" y="174" width="170" height="54" rx="22"></rect>
+              <text x="455" y="197" text-anchor="middle">
+                <tspan x="455">VISSZA</tspan>
+                <tspan x="455" dy="17">talalat</tspan>
+              </text>
+              <polygon class="flow-decision" points="220,272 290,317 220,362 150,317"></polygon>
+              <text x="220" y="322" text-anchor="middle">T[i] = K?</text>
+              <text class="flow-label" x="294" y="310">IGEN</text>
+              <text class="flow-label" x="224" y="388">NEM</text>
+              <rect class="flow-process" x="340" y="290" width="150" height="54" rx="10"></rect>
+              <text x="415" y="322" text-anchor="middle">talalat ← igaz</text>
+              <rect class="flow-process" x="160" y="420" width="200" height="58" rx="10"></rect>
+              <text x="260" y="455" text-anchor="middle">i ← i + 1</text>
+            </svg>
+          </div>
+          <p class="flow-note">A találat ága igaz értékkel, a sorozat végére érő ág hamis értékkel zárul. Kis képernyőn
+            oldalirányban görgethető.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="kicker">Tovább</p>
+        <h2>Most nézd meg a megvalósítást</h2>
+      </div>
+      <a class="button button-primary" href="peldak.html">Kód és kidolgozott példák →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Programozási tételek · Eldöntés</p><a href="../index.html">Kezdőlap</a>
+  </footer>
+</body>
+
+</html>
