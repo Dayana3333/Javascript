@@ -1,0 +1,4 @@
+Dia: Az oldalon feltüntetett adatokat átellenőriztem, forrásokat javítottam, oldalon feltüntetett gyakorlást teszteltem. Oldal reszponzivitását átnéztem. MI által visszaadott kódot javítottam. 
+Ricsi: Az oldalon lévő algoritmust és a kód és példák oldalt teszteltem és átellenőriztem. A sötét és világos oldal elkészítéséhez hozzájárultam. MI által visszaadott kódot javítottam.
+
+Az oldal kinézetén közösen dolgoztunk, a színvilág ötletelése és az oldal felépítése, a progtétel kiválasztása is közös volt.
