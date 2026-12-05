@@ -15,5 +15,8 @@ Nyisd meg a projekt gyökérmappáját Visual Studio Code-ban, majd indíts Live
 - `pages/forrasok.html` – szakmai hivatkozások
 - `CSS/styles.css` – közös, reszponzív megjelenés és témák
 - `JS/app.js` – navigáció, témaváltás és interaktív funkciók
+- `source/javascript/` – böngészőben futtatható JavaScript-minta és útmutató
+- `source/csharp/` – futtatható .NET konzolprojekt és útmutató
+- `documentation/tesztelesi-dokumentacio.md` – tesztesetek bemenettel, elvárt és tényleges eredménnyel
 
-Az interaktív algoritmus JavaScriptben fut. A C#-kód oktatási célú, statikusan megjelenített példa. A világos/sötét téma választását a böngésző `localStorage`-e őrzi meg.
+Az interaktív algoritmus JavaScriptben fut. A `source/` mappában mindkét weboldali kódpélda külön is futtatható; az indítás részleteit az almappák `INSTRUCTIONS.md` fájljai tartalmazzák. A világos/sötét téma választását a böngésző `localStorage`-e őrzi meg.
