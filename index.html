@@ -56,8 +56,10 @@
   <span class="code-keyword">let</span> talalat = <span class="code-boolean">false</span>;
   <span class="code-keyword">let</span> i = <span class="code-number">0</span>;
   <span class="code-keyword">while</span> (i <span class="code-operator">&lt;</span> tomb.length <span class="code-operator">&amp;&amp;</span> <span class="code-operator">!</span>talalat) {
-    <span class="code-keyword">if</span> (tomb[i] <span class="code-operator">===</span> keresett) talalat = <span class="code-boolean">true</span>;
-    i <span class="code-operator">+=</span> <span class="code-number">1</span>;
+    <span class="code-keyword">if</span> (tomb[i] <span class="code-operator">===</span> keresett) {
+      talalat = <span class="code-boolean">true</span>;
+    }
+    i <span class="code-operator">=</span> i <span class="code-operator">+</span> <span class="code-number">1</span>;
   }
   <span class="code-keyword">return</span> talalat;
 }</code></pre>

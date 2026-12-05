@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="hu">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Az eldöntés JavaScript- és C#-megoldása, futtatható példákkal.">
+  <title>Futtatható kódok – Eldöntés</title>
+  <link rel="stylesheet" href="eldontes.css">
+  <script src="eldontes.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <header class="site-header">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Sötét mód bekapcsolása"
+      title="Sötét mód">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+        </path>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <p class="eyebrow">Programozási tétel · JavaScript és C#</p>
+      <h1>Az eldöntés futtatható kódjai</h1>
+      <p class="lead">A lenti megoldások ugyanazt az algoritmust valósítják meg, mint a projekt weboldala.</p>
+    </section>
+
+    <section class="section" aria-labelledby="codes-title">
+      <div class="section-heading">
+        <p class="kicker">Forráskód</p>
+        <h2 id="codes-title">A weboldalon bemutatott megoldások</h2>
+        <p class="section-intro">A JavaScript-kódot ezen az oldalon ki is próbálhatod. A C#-program konzolra írja az eredményt.</p>
+      </div>
+      <div class="code-grid">
+        <article class="code-card">
+          <h3>JavaScript · eldontes.js</h3>
+          <pre><code>function eldontes(tomb, keresett) {
+  let talalat = false;
+  let i = 0;
+
+  while (i &lt; tomb.length &amp;&amp; !talalat) {
+    if (tomb[i] === keresett) {
+      talalat = true;
+    }
+    i = i + 1;
+  }
+
+  return talalat;
+}</code></pre>
+        </article>
+        <article class="code-card">
+          <h3>C# · Program.cs</h3>
+          <pre><code>using System;
+
+internal static class Program
+{
+    private static bool Eldontes(int[] tomb, int keresett)
+    {
+        bool talalat = false;
+        int i = 0;
+
+        while (i &lt; tomb.Length &amp;&amp; !talalat)
+        {
+            if (tomb[i] == keresett)
+            {
+                talalat = true;
+            }
+            i = i + 1;
+        }
+
+        return talalat;
+    }
+
+    private static void Main()
+    {
+        int[] szamok = { 4, 11, 7, 11, 2 };
+        Console.WriteLine(Eldontes(szamok, 11));
+    }
+}</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tinted" aria-labelledby="try-title">
+      <div class="section-heading">
+        <p class="kicker">Próbáld ki</p>
+        <h2 id="try-title">Futtasd le az eldöntést</h2>
+        <p class="section-intro">Adj meg vesszővel elválasztott egész számokat és egy keresett értéket, vagy kérj véletlen tesztadatokat.</p>
+      </div>
+      <div class="run-layout">
+        <form class="demo-form" id="decisionForm" novalidate>
+          <div class="field">
+            <label for="numberList">Számsorozat</label>
+            <input id="numberList" name="numberList" type="text" value="4, 11, 7, 11, 2"
+              aria-describedby="numberHint numberError" autocomplete="off">
+            <small id="numberHint">Példa: 4, 11, 7, 11, 2. Üres sorozat is megadható.</small>
+            <p class="form-error" id="numberError" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="searchNumber">Keresett egész szám</label>
+            <input id="searchNumber" name="searchNumber" type="text" value="11"
+              aria-describedby="searchError" autocomplete="off" inputmode="numeric">
+            <p class="form-error" id="searchError" role="alert"></p>
+          </div>
+          <button class="button button-primary full" type="submit">Eldöntés futtatása</button>
+        </form>
+
+        <output class="result-panel" id="demoOutput" aria-live="polite" aria-atomic="true">
+          <div class="result-heading">
+            <span class="kicker">Eredmény</span>
+            <button class="button button-secondary" id="generateButton" type="button">Véletlen példa</button>
+          </div>
+          <dl class="result-data">
+            <div><dt>Vizsgált sorozat</dt><dd id="resultList">—</dd></div>
+            <div><dt>Keresett érték</dt><dd id="resultSearch">—</dd></div>
+          </dl>
+          <p class="result-answer" id="resultAnswer">—</p>
+          <p class="form-error" id="generatorError" role="alert"></p>
+          <div class="generator-settings">
+            <p class="kicker">Véletlen adatok beállítása</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="itemCount">Elemszám (1–50)</label>
+                <input id="itemCount" type="number" min="1" max="50" step="1" value="8">
+              </div>
+              <div class="field">
+                <label for="rangeMin">Legkisebb</label>
+                <input id="rangeMin" type="number" min="-100000" max="100000" step="1" value="0">
+              </div>
+              <div class="field">
+                <label for="rangeMax">Legnagyobb</label>
+                <input id="rangeMax" type="number" min="-100000" max="100000" step="1" value="20">
+              </div>
+            </div>
+          </div>
+        </output>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
